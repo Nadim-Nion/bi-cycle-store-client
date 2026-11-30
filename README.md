@@ -16,6 +16,22 @@ A production-grade, highly scalable frontend foundation for e-commerce bicycle p
 
 ---
 
+## 🔐 Credentials
+
+### User Credentials &rarr;
+
+> **Email:** nion@gmail.com  
+> **Password:** securePass123
+
+> **Email:** johndoe@gmail.com <br /> > **Password:** securePass123
+
+### Admin Credential &rarr;
+
+> **Email:** admin@gmail.com  
+> **Password:** securePass123
+
+---
+
 ## 📁 Project Structure
 
 ```bash
