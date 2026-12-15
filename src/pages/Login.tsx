@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 // import { Button, Col, Row } from "antd";
 // import type { FieldValues, SubmitHandler } from "react-hook-form";
 // import PHForm from "../components/form/PHForm";
@@ -40,18 +41,17 @@ import { useNavigate } from "react-router";
 import PHForm from "../components/form/PHForm";
 import PHInput from "../components/form/PHInput";
 // import SignInSignUpImage from "./SignInSignUpImage";
+import { toast } from "sonner";
 import bicyle from "../assets/bi-cyle-demo.webp";
+import { useLoginMutation } from "../redux/features/auth/authApi";
+import { setUser, type TUser } from "../redux/features/auth/authSlice";
+import { useAppDispatch } from "../redux/hooks";
+import { verifyToken } from "../utils/verifyToken";
 import SignInSignUpImage from "./SignInSignUpImage";
 
 const { Title, Text } = Typography;
 
-const defaultValues = {
-  email: "johndoe@gmail.com",
-  password: "securePass123",
-};
-
 const Login = () => {
-  const navigate = useNavigate();
   const BRAND_NAME = "Bi-Cycle Store";
   const { useBreakpoint } = Grid;
 
@@ -62,9 +62,40 @@ const Login = () => {
   const imagePanelHeight = isSideBySide ? "100vh" : screens.sm ? 300 : 220;
   const panelPadding = isSideBySide ? 48 : 16;
 
-  const onSubmit: SubmitHandler<FieldValues> = (data) => {
-    console.log(data);
-    navigate("/", { replace: true });
+  const defaultValues = {
+    email: "johndoe@gmail.com",
+    password: "securePass123",
+  };
+
+  const [login, { error }] = useLoginMutation();
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+
+  if (error) {
+    console.log("error:", error);
+  }
+
+  const onSubmit: SubmitHandler<FieldValues> = async (data) => {
+    // console.log(data);
+    // navigate("/", { replace: true });
+    const toastId = toast.loading("Logging in...");
+
+    try {
+      const userInfo = {
+        email: data.email,
+        password: data.password,
+      };
+      const res = await login(userInfo).unwrap();
+      const user = verifyToken(res.data.accessToken) as TUser;
+      dispatch(setUser({ user, token: res.data.accessToken }));
+      toast.success("Login successful", { id: toastId, duration: 2000 });
+      if (!res.data.accessToken) {
+        toast.error("Login failed. Please try again.", { id: toastId });
+        navigate("/login", { replace: true });
+      }
+    } catch (error) {
+      toast.error("Login failed. Please try again.", { id: toastId });
+    }
   };
 
   return (
