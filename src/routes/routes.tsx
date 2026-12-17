@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router";
 import App from "../App";
+import Dashboard from "../pages/Dashboard";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 
@@ -9,9 +10,8 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       {
-        path: "/",
-        // index: true,
-        element: <h2>Bi-cycle Warehouse</h2>,
+        path: "dashboard",
+        element: <Dashboard />,
       },
     ],
   },

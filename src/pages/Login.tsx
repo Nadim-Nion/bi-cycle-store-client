@@ -37,7 +37,7 @@
 
 import { Button, Col, Grid, Row, Typography } from "antd";
 import type { FieldValues, SubmitHandler } from "react-hook-form";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import PHForm from "../components/form/PHForm";
 import PHInput from "../components/form/PHInput";
 // import SignInSignUpImage from "./SignInSignUpImage";
@@ -76,8 +76,6 @@ const Login = () => {
   }
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
-    // console.log(data);
-    // navigate("/", { replace: true });
     const toastId = toast.loading("Logging in...");
 
     try {
@@ -91,8 +89,8 @@ const Login = () => {
       toast.success("Login successful", { id: toastId, duration: 2000 });
       if (!res.data.accessToken) {
         toast.error("Login failed. Please try again.", { id: toastId });
-        navigate("/login", { replace: true });
       }
+      navigate("/dashboard", { replace: true });
     } catch (error) {
       toast.error("Login failed. Please try again.", { id: toastId });
     }
@@ -138,6 +136,9 @@ const Login = () => {
               Login
             </Button>
           </PHForm>
+          <p className="mt-4 text-center text-sm text-gray-600">
+            New user? <Link to="/register">Sign up</Link>
+          </p>
         </div>
       </Col>
     </Row>
