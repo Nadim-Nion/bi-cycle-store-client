@@ -113,7 +113,7 @@ const BRAND_NAME = "Bi-Cycle Store";
             </Button>
           </PHForm>
           <p className="mt-4 text-center text-sm text-gray-600">
-            Already have an account? <Link to="/login">Log in</Link>
+            Already have an account? <Link to="/login">Log in</Link> {/* login */}
           </p>
         </div>
       </Col>

@@ -10,19 +10,22 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       {
+        index: true,
+        element: <Login />,
+      },
+      {
+        path: 'login',
+        element: <Login />,
+      },
+      {
+        path: "register",
+        element: <Register />,
+      },
+      {
         path: "dashboard",
         element: <Dashboard />,
       },
     ],
-  },
-  {
-    // path: "/login",
-    index: true,
-    element: <Login />,
-  },
-  {
-    path: "/register",
-    element: <Register />,
   },
 ]);
 
